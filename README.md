@@ -1,2 +1,0 @@
-# GGmid.github.io
-jsjsjdjd

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计数器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-size: 2.5rem;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .counter-display {
+            font-size: 8rem;
+            font-weight: 700;
+            margin: 30px 0;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .counter-btn {
+            background: #ff4081;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 64, 129, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+        }
+        
+        .counter-btn:hover {
+            background: #f50057;
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 64, 129, 0.6);
+        }
+        
+        .counter-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .counter-animation {
+            animation: pulse 0.5s ease;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 600px) {
+            .counter-display {
+                font-size: 6rem;
+            }
+            
+            .counter-btn {
+                width: 100px;
+                height: 100px;
+                font-size: 1.2rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>计数器</h1>
+        <div class="counter-display" id="counter">0</div>
+        <button class="counter-btn" id="incrementBtn">点</button>
+        <p class="instructions">不见不念</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const counterElement = document.getElementById('counter');
+            const incrementBtn = document.getElementById('incrementBtn');
+            let count = 0;
+            
+            incrementBtn.addEventListener('click', function() {
+                count++;
+                counterElement.textContent = count;
+                
+                // 添加动画效果
+                counterElement.classList.remove('counter-animation');
+                void counterElement.offsetWidth; // 触发重排以重置动画
+                counterElement.classList.add('counter-animation');
+                
+                // 按钮点击反馈
+                this.classList.add('counter-animation');
+                setTimeout(() => {
+                    this.classList.remove('counter-animation');
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
